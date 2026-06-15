@@ -55,6 +55,44 @@ export class AuthService {
     };
   }
 
+  async verifyEmail(token: string, res: Response) {
+    const user = await this.userService.findByVerificationToken(token);
+
+    if (!user || !user.verificationToken) {
+      throw new BadRequestException('Invalid verification code.');
+    }
+
+    if (
+      user.verificationTokenExpiresAt &&
+      user.verificationTokenExpiresAt < new Date()
+    ) {
+      throw new BadRequestException(
+        'Verification token has expired. Please request a new one.',
+      );
+    }
+
+    await this.userService.update(user.id, {
+      isVerified: true,
+      verificationToken: null,
+      verificationTokenExpiresAt: null,
+    });
+
+    const tokens = await this.generateTokens(user);
+    await this.saveRefreshToken(user.id, tokens.refreshToken);
+    this.setRefreshTokenCookie(res, tokens.refreshToken);
+
+    return {
+      message: 'Email verified successfully. You are now logged in.',
+      accessToken: tokens.accessToken,
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+      },
+    };
+  }
+
   async login(dto: LoginDto, res: Response) {
     const user = await this.userService.findByEmail(dto.email);
 
@@ -131,6 +169,10 @@ export class AuthService {
 
   async logout(userId: string, res: Response) {
     await this.userService.update(userId, { refreshTokenHash: null });
+
+    res.clearCookie('refresh_token');
+
+    return { message: 'Logged out successfully.' };
   }
 
   private async generateTokens(user: User) {

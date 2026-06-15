@@ -27,6 +27,12 @@ export class UsersService {
     });
   }
 
+  async findByVerificationToken(token: string) {
+    return await db.query.users.findFirst({
+      where: eq(users.verificationToken, token),
+    });
+  }
+
   async update(id: string, data: Partial<typeof users.$inferInsert>) {
     const [user] = await db
       .update(users)
