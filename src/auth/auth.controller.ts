@@ -22,6 +22,7 @@ import { RegisterDto } from './dto/register.dto';
 import { Public } from 'src/common/decorators/public.decorator';
 import { CurrentUser } from 'src/common/decorators/current-user-decorator';
 import type { User } from 'src/db/schema';
+import { LoginDto } from './dto/login.dto';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -50,8 +51,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Login and receive access token + refresh tokens.' })
   async login(
-    @Query('token') token: string,
-    @Body() dto: RegisterDto,
+    @Body() dto: LoginDto,
     @Res({ passthrough: true }) res: Response,
   ) {
     return this.authService.login(dto, res);

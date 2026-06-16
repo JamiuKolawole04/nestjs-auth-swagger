@@ -10,6 +10,7 @@ import { JwtService } from '@nestjs/jwt';
 import { User } from 'src/db/schema';
 
 import { UsersService } from 'src/users/users.service';
+import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -21,10 +22,12 @@ export class JwtAuthGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const isPublic = this.reflector.getAllAndOverride<boolean>(
-      'IS_PUBLIC_KEY',
-      [context.getHandler(), context.getClass()],
-    );
+    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+
+    console.log({ isPublic });
 
     if (isPublic) {
       return true;
