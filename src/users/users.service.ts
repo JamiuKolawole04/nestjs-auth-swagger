@@ -29,6 +29,12 @@ export class UsersService {
     });
   }
 
+  async findByResetToken(token: string) {
+    return await db.query.users.findFirst({
+      where: eq(users.resetToken, token),
+    });
+  }
+
   async update(id: string, data: Partial<typeof users.$inferInsert>) {
     const [user] = await db
       .update(users)
