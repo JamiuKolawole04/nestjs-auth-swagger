@@ -17,9 +17,9 @@ export const users = pgTable('users', {
   role: userRoleEnum('role').notNull().default('user'),
   isVerified: boolean('is_verified').notNull().default(false),
   verificationToken: text('verification_token'),
-  verificationTokenExpiresAt: text('verification_token_expires_at'),
+  verificationTokenExpiresAt: timestamp('verification_token_expires_at'),
   resetToken: text('reset_token'),
-  resetTokenExpiresAt: text('reset_token_expires_at'),
+  resetTokenExpiresAt: timestamp('reset_token_expires_at'),
   refreshTokenHash: text('refresh_token_hash'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at')
