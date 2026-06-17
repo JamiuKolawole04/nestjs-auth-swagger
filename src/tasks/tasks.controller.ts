@@ -15,6 +15,7 @@ import { CurrentUser } from 'src/common/decorators/current-user-decorator';
 import { CreateTaskDDto } from './dto/create-task.dto';
 
 ApiTags('Tasks');
+@ApiBearerAuth()
 @Controller('tasks')
 export class TasksController {
   constructor(private readonly tasksService: TasksService) {}
