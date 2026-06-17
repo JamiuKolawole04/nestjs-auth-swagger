@@ -31,7 +31,7 @@ export class TasksController {
     return this.tasksService.create(user.id, dto);
   }
 
-  @Patch('id')
+  @Patch(':id')
   @ApiOperation({ summary: 'Update a task' })
   update(
     @CurrentUser() user: User,
@@ -41,7 +41,7 @@ export class TasksController {
     return this.tasksService.update(id, user.id, dto);
   }
 
-  @Delete('id')
+  @Delete(':id')
   @ApiOperation({ summary: 'Delete a task' })
   delete(@CurrentUser() user: User, @Param('id') id: string) {
     return this.tasksService.delete(id, user.id);
